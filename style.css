@@ -16,8 +16,27 @@ section {
 article {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 3;
-  gap: 10px;
+  grid-row: span 4;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  text-decoration: underline;
+  padding-right: 30px;
+}
+
+.logo img {
+  height: 80px; /* du kan ændre størrelsen her */
+  width: auto;
+  padding-left: 60px;
 }
 /**************INDEX SIDE********/
 .category_list_container {
@@ -34,4 +53,156 @@ article {
   padding: 40px 20px; /* luft inde i boksen */
   border-radius: 8px; /* afrundede hjørner */
   font-size: 18px;
+  text-decoration: none;
+}
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  padding-left: 50px;
+}
+/*****************PRODUKTLISTE SIDE**************/
+.product_list_container {
+  display: grid;
+  place-self: center center;
+  grid-area: 1/1;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.product_card {
+  border: 1px solid #ddd;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  background: #fff;
+  position: relative;
+  text-align: center;
+}
+
+.product_card img {
+  max-width: 100%;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.product_card h2 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.product_card .brand {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.product_card .price {
+  font-size: 1rem;
+  margin: 0.5rem 0; /* luft mellem pris og andre elementer */
+  line-height: 1.4;
+}
+
+.product_card .prev {
+  display: block; /* viser den på egen linje */
+  margin-bottom: 0.2rem;
+}
+
+.product_card .discount {
+  background: red;
+  color: white;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  margin-left: 0.3rem;
+}
+
+.product_card a {
+  display: inline-block;
+  margin-top: 1rem; /* luft over knappen/linket */
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+}
+
+.soldout {
+  opacity: 0.6;
+}
+
+.soldout-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff0000;
+  color: white;
+  padding: 1rem 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+}
+/*****************PRODUKT SIDE**************/
+.product_page {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.product_image img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+.product_info {
+  padding: 1rem;
+}
+
+.product_info h2 {
+  margin-bottom: 1rem;
+}
+
+.product_info p {
+  margin: 0.3rem 0;
+}
+
+.product_purchase {
+  background: #f7f7f7;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.product_purchase h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.product_purchase .brand {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.product_purchase .price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.product_purchase select {
+  display: block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.5rem;
+}
+
+.product_purchase button {
+  background: black;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.product_purchase button:hover {
+  background: red;
 }
