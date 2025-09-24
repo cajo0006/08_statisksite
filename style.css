@@ -16,7 +16,7 @@ section {
 article {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 4;
+  grid-row: span 5;
 }
 header {
   display: flex;
@@ -157,6 +157,11 @@ h1 {
 
 .product_info h2 {
   margin-bottom: 1rem;
+}
+
+.product_info h3 {
+  margin-top: 4rem;
+  font-size: 3rem;
 }
 
 .product_info p {
