@@ -18,7 +18,7 @@ function getData() {
 
 function showProducts(products) {
   console.log("products", products);
-  productListContainer.innerHTML = ""; // ryd container
+  productListContainer.innerHTML = "";
 
   products.forEach((product) => {
     const soldOutClass = product.soldout ? "soldout" : "";
@@ -47,4 +47,33 @@ function showProducts(products) {
       </article>
     `;
   });
+}
+//*************************filter knappe***************//
+function getData() {
+  console.log("Henter produkter fra:", productUrl);
+  fetch(productUrl)
+    .then((res) => res.json())
+    .then((data) => {
+      allData = data;
+      showProducts(data);
+    });
+}
+document.querySelectorAll(".buttons button").forEach((knap) => {
+  knap.addEventListener("click", filterButtonKlik);
+});
+
+function filterButtonKlik(evt) {
+  const filter = evt.currentTarget.dataset.gender;
+  console.log("Filter valgt:", filter);
+  showFiltered(filter);
+}
+
+function showFiltered(filter) {
+  let dataToShow;
+  if (filter === "All") {
+    dataToShow = allData;
+  } else {
+    dataToShow = allData.filter((product) => product.gender === filter);
+  }
+  showProducts(dataToShow);
 }
